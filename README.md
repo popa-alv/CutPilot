@@ -11,6 +11,9 @@
 
 **CutPilot** is a lightweight, **AI-assisted** 2D and gameplay NLE video editor for Windows. It combines low CPU/RAM laptop performance with a deterministic JSON timeline (`edit_config.json`) designed for seamless collaboration with AI coding agents.
 
+> [!NOTE]
+> **Personal Project · Work in Progress** — CutPilot is a personal project shared openly as-is while it continues to evolve. Features may change over time, and regular updates or ongoing maintenance are not guaranteed, though feedback and forks are always welcome.
+
 ---
 
 ## Interface Preview
