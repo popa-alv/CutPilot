@@ -1,0 +1,4 @@
+Pillow>=10.0
+pywebview>=5.0
+# Optional (only needed to build app/dist/CutPilot.exe):
+# pyinstaller>=6.0

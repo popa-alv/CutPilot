@@ -1,0 +1,26 @@
+# Local user projects, media, and caches
+projects/*
+!projects/.gitkeep
+proyectos/
+
+# Local environment / toolchain overrides
+.env
+.env.local
+
+# Local personal audio assets
+engine/assets/audio/*.wav
+
+# Build artifacts & compiled executables
+app/build/
+app/dist/
+*.spec
+
+# Python / Node / OS artifacts
+**/__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+*.log
+*.lnk
+.DS_Store
+Thumbs.db

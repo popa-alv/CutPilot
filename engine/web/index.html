@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CutPilot</title>
+  <link rel="stylesheet" href="/studio.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-title">
+      <img id="brandLogo" src="/engine-assets/default_logo.png" alt="CutPilot">
+      <h1>CutPilot</h1>
+      <div class="project-pill-wrap">
+        <button type="button" id="btnProjectSwitch" class="project-pill" title="Switch or manage projects (Ctrl+O)">📁 Loading… ▾</button>
+        <div id="projectPopover" class="project-popover" hidden></div>
+      </div>
+      <button type="button" id="btnNewProjectTop" title="New project (Ctrl+N)">+ New</button>
+    </div>
+    <div class="toolbar-quick">
+      <span id="saveBadge" class="save-badge">✓ Saved</span>
+      <button type="button" id="btnUndo" disabled title="Undo (Ctrl+Z)">Undo</button>
+      <button type="button" id="btnRedo" disabled title="Redo (Ctrl+Y)">Redo</button>
+      <button type="button" id="btnSaveNow" title="Save now (Ctrl+S)">Save</button>
+      <button type="button" id="btnShortcuts" title="Keyboard shortcuts (?)">?</button>
+      <button type="button" id="btnExportOpen" class="primary" title="Export video (Ctrl+E)">Export</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="library" id="libraryDropZone" aria-label="Library">
+      <div class="pane-head">
+        <h2>Library</h2>
+        <button type="button" id="btnImportMedia" class="compact">+ Import</button>
+      </div>
+      <div class="tab-strip" role="tablist">
+        <button type="button" class="tab-btn active" data-lib-tab="media">Media</button>
+        <button type="button" class="tab-btn" data-lib-tab="audio">Audio</button>
+        <button type="button" class="tab-btn" data-lib-tab="templates">Templates</button>
+      </div>
+      <div class="library-tools">
+        <input id="librarySearch" type="search" placeholder="Search library…" aria-label="Search library">
+        <div id="libraryTabMedia" class="files"></div>
+        <div id="libraryTabAudio" class="files" hidden></div>
+        <div id="libraryTabTemplates" hidden>
+          <h3>Basics</h3>
+          <div class="tpl-grid" style="margin-top:5px;margin-bottom:10px">
+            <button type="button" id="btnAddText">+ Text</button>
+            <button type="button" id="btnAddSubtitle">+ Subtitle</button>
+            <button type="button" id="btnAddLowerThird">+ Lower Third</button>
+            <button type="button" id="btnAddLogo">+ Logo</button>
+          </div>
+          <h3>Solar Drip &amp; Motion</h3>
+          <div class="tpl-grid" style="margin-top:5px">
+            <button type="button" id="btnAddM1">+ Analysis M1</button>
+            <button type="button" id="btnAddM2">+ Gameplay M2</button>
+            <button type="button" id="btnAddM2Arrow">+ M2 Arrow</button>
+            <button type="button" id="btnAddCue">+ Callout</button>
+            <button type="button" id="btnAddArrow">+ Bezier Arrow</button>
+            <button type="button" id="btnAddTitle">+ HF Title</button>
+          </div>
+        </div>
+        <div id="libraryPreview" hidden>
+          <div id="mediaPreview"></div>
+          <div class="transport-row">
+            <button type="button" id="btnInsertMedia" class="primary compact">Add at playhead</button>
+            <button type="button" id="btnSetLogo" class="compact" hidden>Set logo</button>
+            <button type="button" id="btnClosePreview" class="compact">Close</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="player-col" aria-label="Viewer">
+      <div class="viewer-head">
+        <span id="viewerClipLabel">No active clip</span>
+        <div class="transport-row">
+          <span class="viewer-pill" id="viewerQualityPill">1080p30 · Proxy 540p</span>
+          <select id="viewerZoomSelect" style="width:auto;padding:2px 6px;font-size:11px" title="Viewer zoom">
+            <option value="fit">Fit</option>
+            <option value="0.5">50%</option>
+            <option value="1">100%</option>
+          </select>
+          <button type="button" id="btnSaveStill" class="compact" title="Save 1080p PNG frame">📷 Frame</button>
+        </div>
+      </div>
+      <div class="stage-area" id="stageDropZone">
+        <div class="stage-shell" id="stageShell">
+          <div class="stage" id="stage">
+            <div id="programLayer">
+              <canvas id="programCanvas" width="1920" height="1080"></canvas>
+              <img id="exactFrame" alt="" hidden>
+            </div>
+            <div id="hudZones"></div>
+            <div id="canvasEditorLayer">
+              <svg id="stageHits" viewBox="0 0 1920 1080" preserveAspectRatio="none"></svg>
+              <div id="snapV" class="snap-line" style="top:0;bottom:0;width:2px"></div>
+              <div id="snapH" class="snap-line" style="left:0;right:0;height:2px"></div>
+            </div>
+            <canvas id="annotateCanvas" width="1920" height="1080"></canvas>
+            <div id="qualityBadge" class="quality" hidden></div>
+            <div id="hiddenLayersBadge" class="hidden-badge" hidden>Layers hidden in preview</div>
+          </div>
+          <div id="emptyProjectOverlay" hidden>
+            <div class="empty-card">
+              <h2>Empty project</h2>
+              <p>Drag a video from File Explorer here or click below to import your first clip.</p>
+              <button type="button" id="btnEmptyImport" class="primary">+ Import first video</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="annotateBar" hidden>
+        <button type="button" class="ann-tool active compact" data-ann-tool="pen">✏ Pen</button>
+        <button type="button" class="ann-tool compact" data-ann-tool="arrow">↗ Arrow</button>
+        <button type="button" class="ann-tool compact" data-ann-tool="rect">▭ Rect</button>
+        <div class="ann-colors">
+          <button type="button" class="ann-swatch active" data-ann-color="#FF3B30" style="background:#FF3B30" title="Red"></button>
+          <button type="button" class="ann-swatch" data-ann-color="#00E5FF" style="background:#00E5FF" title="Cyan"></button>
+          <button type="button" class="ann-swatch" data-ann-color="#FFB347" style="background:#FFB347" title="Amber"></button>
+          <button type="button" class="ann-swatch" data-ann-color="#4ADE80" style="background:#4ADE80" title="Green"></button>
+          <button type="button" class="ann-swatch" data-ann-color="#FFFFFF" style="background:#FFFFFF" title="White"></button>
+        </div>
+        <button type="button" id="btnAnnClear" class="compact">Clear</button>
+        <button type="button" id="btnCopyPrompt" class="primary compact">📋 Copy AI prompt with screenshot</button>
+        <button type="button" id="btnAnnClose" class="compact">Close</button>
+      </div>
+      <div class="viewer-controls">
+        <span id="timeReadout" title="Click to jump to a frame or second">00:00:00 / 00:00:00</span>
+        <div class="transport-row">
+          <button type="button" id="btnStart" class="compact" title="Start (Home)">|◀</button>
+          <button type="button" id="btnPrev" class="compact" title="Previous frame (←)">−1f</button>
+          <button type="button" id="btnPlay" class="primary compact" title="Play / Pause (Space)">▶</button>
+          <button type="button" id="btnNext" class="compact" title="Next frame (→)">+1f</button>
+          <button type="button" id="btnMarkIn" class="compact" title="Mark In (I)">In</button>
+          <button type="button" id="btnMarkOut" class="compact" title="Mark Out (O)">Out</button>
+          <button type="button" id="btnLoop" class="compact" aria-pressed="false" title="Loop In–Out (Shift+L)">↻</button>
+        </div>
+        <div class="transport-row">
+          <button type="button" id="btnAnnotate" class="compact" title="Draw on frame (D)">✏ Draw</button>
+          <select id="safeGuideSelect" style="width:auto;padding:2px 6px;font-size:11px" title="Viewer visual guides">
+            <option value="none">Guides: None</option>
+            <option value="safe169">Safe 16:9</option>
+            <option value="thirds">Rule of Thirds</option>
+            <option value="hud-smo">Gameplay HUD</option>
+            <option value="youtube">YouTube</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <aside class="sidebar" aria-label="Inspector">
+      <div class="pane-head">
+        <h2 id="inspectorTitle">Project</h2>
+        <span id="statusMsg" class="status-msg">Ready</span>
+      </div>
+      <div class="tab-strip" id="inspectorTabs" role="tablist"></div>
+      <div class="inspector-body">
+        <div id="inspector"></div>
+        <div id="audioInspector" hidden></div>
+      </div>
+    </aside>
+  </main>
+
+  <section class="context-bar" aria-label="Context bar">
+    <div class="context-selection">
+      <span id="contextKind">Project</span>
+      <strong id="contextName">No selection</strong>
+    </div>
+    <div id="contextControls"></div>
+  </section>
+
+  <section class="timeline-section" aria-label="Timeline">
+    <div class="timeline-tools transport-row">
+      <div class="transport-row">
+        <button type="button" id="btnToolSelect" class="compact active" title="Select tool (V)">↖ Select</button>
+        <button type="button" id="btnToolRazor" class="compact" title="Razor tool (B)">✂ Razor</button>
+        <button type="button" id="btnSplit" class="compact" title="Split selection at playhead (C)">Split</button>
+        <button type="button" id="btnSplitAll" class="compact" title="Split all tracks (Shift+C)">Split all</button>
+        <button type="button" id="btnMarker" class="compact" title="Add/remove marker (M)">Marker</button>
+        <button type="button" id="btnSnap" class="compact" aria-pressed="true" title="Snap magnet (S)">🧲 Snap</button>
+      </div>
+      <div class="zoom-control">
+        <button type="button" id="btnZoomOut" class="compact" title="Zoom out">−</button>
+        <input type="range" id="tlZoom" min="1" max="20" step="0.25" value="1" aria-label="Timeline zoom">
+        <button type="button" id="btnZoomIn" class="compact" title="Zoom in">+</button>
+        <span id="zoomValue">1.0×</span>
+        <button type="button" id="btnZoomFit" class="compact" title="Fit timeline (Shift+Z)">Fit</button>
+      </div>
+    </div>
+    <div class="tl-wrap">
+      <div class="tl-labels" id="tlLabels"></div>
+      <div class="tl-tracks-area" id="tlArea">
+        <div id="tlContent">
+          <div class="tl-ruler" id="tlRuler"></div>
+          <div id="tlLanes"></div>
+          <div id="dropGuide" hidden></div>
+          <div class="playhead" id="playhead"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="contextMenu" hidden></div>
+  <input type="file" id="importInput" hidden multiple>
+  <input type="file" id="bundleImportInput" accept=".cutpilot,.zip" hidden>
+  <input type="file" id="proposalInput" accept=".json,application/json" hidden>
+
+  <!-- Dialog: Project Manager -->
+  <dialog id="projectHubDialog" class="cp-dialog wide">
+    <div class="dialog-head">
+      <div>
+        <h2>CutPilot Projects</h2>
+        <small id="hubProjectsDir" style="color:var(--muted)"></small>
+      </div>
+      <div class="transport-row">
+        <button type="button" id="btnHubNew" class="primary">+ New project</button>
+        <button type="button" id="btnHubImportBundle">Import .cutpilot</button>
+        <button type="button" id="btnHubImportFolder">Import folder…</button>
+        <button type="button" id="btnHubClose">Close</button>
+      </div>
+    </div>
+    <div class="transport-row" style="justify-content:space-between">
+      <input type="search" id="hubSearch" placeholder="Search project…" style="max-width:300px">
+      <select id="hubSort" style="width:auto">
+        <option value="recent">Most recent</option>
+        <option value="name">Name A–Z</option>
+      </select>
+    </div>
+    <div id="hubGrid" class="project-grid"></div>
+  </dialog>
+
+  <!-- Dialog: New Project -->
+  <dialog id="newProjectDialog" class="cp-dialog narrow">
+    <div class="dialog-head">
+      <h2>New project</h2>
+      <button type="button" id="btnNewCancelX">✕</button>
+    </div>
+    <div style="display:grid;gap:10px">
+      <div class="field">
+        <label for="newProjTitle">Project name</label>
+        <input id="newProjTitle" type="text" placeholder="e.g. Speedrun New Record">
+        <small id="newProjSlugPreview" style="color:var(--muted)">projects/new-project/</small>
+      </div>
+      <div class="field">
+        <label for="newProjTemplate">Starter template</label>
+        <select id="newProjTemplate">
+          <option value="blank">Blank (clean canvas)</option>
+          <option value="gameplay">Gameplay / Speedrun (Solar Drip + HUD guides)</option>
+          <option value="shorts">Quick Clips / Tutorial (16:9 safe guides)</option>
+        </select>
+      </div>
+      <div class="inspector-grid">
+        <div class="field">
+          <label for="newProjHandle">Channel handle (optional)</label>
+          <input id="newProjHandle" type="text" placeholder="@YOUR_CHANNEL">
+        </div>
+        <div class="field">
+          <label for="newProjSocials">Socials (optional)</label>
+          <input id="newProjSocials" type="text" placeholder="YT · X · TWITCH">
+        </div>
+      </div>
+    </div>
+    <div class="dialog-footer">
+      <button type="button" id="btnNewCancel">Cancel</button>
+      <button type="button" id="btnNewCreate" class="primary">Create &amp; open</button>
+    </div>
+  </dialog>
+
+  <!-- Dialog: Save As / Duplicate -->
+  <dialog id="saveAsDialog" class="cp-dialog narrow">
+    <div class="dialog-head">
+      <h2>Save project as…</h2>
+      <button type="button" id="btnSaveAsCancelX">✕</button>
+    </div>
+    <div style="display:grid;gap:10px">
+      <div class="field">
+        <label for="saveAsTitle">New name</label>
+        <input id="saveAsTitle" type="text" placeholder="Copy name">
+      </div>
+      <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink)">
+        <input type="checkbox" id="saveAsOutputs"> Include exported videos (output/)
+      </label>
+      <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink)">
+        <input type="checkbox" id="saveAsSwitch" checked> Open the copy when finished
+      </label>
+    </div>
+    <div class="dialog-footer">
+      <button type="button" id="btnSaveAsCancel">Cancel</button>
+      <button type="button" id="btnSaveAsConfirm" class="primary">Save copy</button>
+    </div>
+  </dialog>
+
+  <!-- Dialog: Export -->
+  <dialog id="exportDialog" class="cp-dialog narrow">
+    <div class="dialog-head">
+      <h2>Export video</h2>
+      <button type="button" id="btnExportCloseX">✕</button>
+    </div>
+    <div style="display:grid;gap:10px">
+      <div class="field">
+        <label for="expFilename">File name (.mp4)</label>
+        <input id="expFilename" type="text" placeholder="my-video.mp4">
+      </div>
+      <div class="inspector-grid">
+        <div class="field">
+          <label for="expScope">Range</label>
+          <select id="expScope">
+            <option value="full">Full timeline</option>
+            <option value="range">In–Out work area only</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="expQuality">Quality</label>
+          <select id="expQuality">
+            <option value="720p_fast">Fast draft 720p</option>
+            <option value="1080p_std" selected>Standard 1080p30 (Recommended)</option>
+            <option value="1080p_hq">High quality 1080p30</option>
+          </select>
+        </div>
+      </div>
+      <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink)">
+        <input type="checkbox" id="expLufs"> Normalize loudness for YouTube (−14 LUFS)
+      </label>
+      <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink)">
+        <input type="checkbox" id="expQa" checked> Generate 3×3 QA contact sheet
+      </label>
+      <div class="transport-row">
+        <button type="button" id="btnExpKdenlive" class="compact">Export Kdenlive (.kdenlive)</button>
+        <button type="button" id="btnExpCapcut" class="compact">CapCut spec (.json)</button>
+      </div>
+      <div id="expStatusBox" class="card-box" hidden>
+        <div id="expStatusText" class="status-msg">Preparing…</div>
+        <div id="expResultLinks" class="transport-row" style="margin-top:6px" hidden></div>
+      </div>
+    </div>
+    <div class="dialog-footer">
+      <button type="button" id="btnExpCancelJob" class="danger" hidden>Cancel export</button>
+      <button type="button" id="btnExportClose">Close</button>
+      <button type="button" id="btnExpStart" class="primary">Export MP4</button>
+    </div>
+  </dialog>
+
+  <!-- Dialog: Review JSON Proposal -->
+  <dialog id="proposalDialog" class="cp-dialog wide">
+    <div class="dialog-head">
+      <h2>Review JSON proposal</h2>
+      <span id="proposalFileName"></span>
+    </div>
+    <p id="proposalStatus" class="proposal-status"></p>
+    <ul id="proposalChanges"></ul>
+    <div class="transport-row">
+      <label>Frame <input id="proposalFrame" type="number" min="0" value="0" style="width:90px"></label>
+      <button type="button" id="btnProposalPreview" class="compact">Compare frame</button>
+      <span id="proposalPreviewStatus"></span>
+    </div>
+    <div class="proposal-pictures">
+      <figure><figcaption>Current</figcaption><img id="proposalCurrentImg" alt="Current"></figure>
+      <figure><figcaption>Proposed</figcaption><img id="proposalNextImg" alt="Proposed"></figure>
+    </div>
+    <div class="dialog-footer">
+      <button type="button" id="btnProposalClose">Cancel</button>
+      <button type="button" id="btnProposalApply" class="primary" disabled>Apply proposal</button>
+    </div>
+  </dialog>
+
+  <!-- Dialog: Keyboard Shortcuts -->
+  <dialog id="shortcutsDialog" class="cp-dialog">
+    <div class="dialog-head">
+      <h2>Keyboard shortcuts · CutPilot</h2>
+      <button type="button" id="btnShortcutsClose">Close</button>
+    </div>
+    <div id="shortcutsGrid" class="shortcuts-grid"></div>
+  </dialog>
+
+  <script src="/web/studio-core.js"></script>
+  <script src="/web/app-state.js"></script>
+  <script src="/web/app-viewer.js"></script>
+  <script src="/web/app-timeline.js"></script>
+  <script src="/web/app-inspector.js"></script>
+  <script src="/web/app-modals.js"></script>
+</body>
+</html>
