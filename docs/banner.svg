@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="CutPilot — Lightweight, AI-Assisted 2D and Gameplay NLE for Windows">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#11141B"/>
+      <stop offset="55%" stop-color="#171B24"/>
+      <stop offset="100%" stop-color="#1E2432"/>
+    </linearGradient>
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#83A9FF"/>
+      <stop offset="55%" stop-color="#00E5FF"/>
+      <stop offset="100%" stop-color="#FF6B1A"/>
+    </linearGradient>
+    <radialGradient id="glowBlue" cx="18%" cy="42%" r="36%">
+      <stop offset="0%" stop-color="#83A9FF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#83A9FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="84%" cy="55%" r="34%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#83A9FF" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <clipPath id="cardClip">
+      <rect x="8" y="8" width="1184" height="284" rx="22"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <rect x="8" y="8" width="1184" height="284" fill="url(#bg)"/>
+    <rect x="8" y="8" width="1184" height="284" fill="url(#grid)"/>
+    <rect x="8" y="8" width="1184" height="284" fill="url(#glowBlue)"/>
+    <rect x="8" y="8" width="1184" height="284" fill="url(#glowCyan)"/>
+    <rect x="8" y="8" width="1184" height="4" fill="url(#accentLine)" opacity="0.9"/>
+
+    <!-- Left Brand Badge (mirrors app/make_icon.py) -->
+    <g transform="translate(56, 86)">
+      <polygon points="15,6 122,6 122,105 105,122 6,122 6,15" fill="#17191D" stroke="#83A9FF" stroke-width="6" stroke-linejoin="round"/>
+      <polygon points="21,14 114,14 114,100 100,114 14,114 14,21" fill="#1E2128"/>
+      <polygon points="43,34 97,64 43,94" fill="#83A9FF"/>
+      <polygon points="95,19 110,19 103,32 88,32" fill="#00E5FF"/>
+      <polygon points="82,19 92,19 86,30 76,30" fill="#FF6B1A"/>
+    </g>
+
+    <!-- Title & Subtitle -->
+    <text x="214" y="138" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="60" font-weight="800" fill="#F2F5FA" letter-spacing="-1.2">CutPilot</text>
+    <text x="216" y="176" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="20" font-weight="400" fill="#A9B4C7">Lightweight, AI-Assisted 2D &amp; Gameplay NLE for Windows</text>
+
+    <!-- Feature Pills -->
+    <g transform="translate(216, 200)" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="13" font-weight="600">
+      <rect x="0" y="0" width="166" height="30" rx="15" fill="#1D2636" stroke="#83A9FF" stroke-opacity="0.45"/>
+      <circle cx="16" cy="15" r="4" fill="#83A9FF"/>
+      <text x="28" y="20" fill="#DCE6F7">JSON-Driven Timeline</text>
+
+      <rect x="178" y="0" width="182" height="30" rx="15" fill="#162A30" stroke="#00E5FF" stroke-opacity="0.45"/>
+      <circle cx="194" cy="15" r="4" fill="#00E5FF"/>
+      <text x="206" y="20" fill="#D4F6FC">Draw &amp; AI Prompt Loop</text>
+
+      <rect x="372" y="0" width="186" height="30" rx="15" fill="#2A2018" stroke="#FF6B1A" stroke-opacity="0.45"/>
+      <circle cx="388" cy="15" r="4" fill="#FF6B1A"/>
+      <text x="400" y="20" fill="#FCE2D2">540p Proxy &#183; 1080p30</text>
+    </g>
+
+    <!-- Right Stylized Multi-Track Timeline Graphic -->
+    <g transform="translate(812, 54)">
+      <rect x="0" y="0" width="336" height="196" rx="14" fill="#101319" fill-opacity="0.88" stroke="#2D3546" stroke-width="1.5"/>
+
+      <!-- Ruler bar -->
+      <rect x="0" y="0" width="336" height="26" rx="14" fill="#161B24"/>
+      <rect x="0" y="14" width="336" height="12" fill="#161B24"/>
+      <line x1="0" y1="26" x2="336" y2="26" stroke="#262E3E"/>
+      <g fill="#6B778D" font-family="Consolas, monospace" font-size="9">
+        <text x="16" y="17">00:00</text>
+        <text x="86" y="17">00:03</text>
+        <text x="156" y="17">00:06</text>
+        <text x="226" y="17">00:09</text>
+        <text x="292" y="17">00:12</text>
+      </g>
+      <!-- In-Out Work Area Bar -->
+      <rect x="46" y="22" width="198" height="4" rx="2" fill="#83A9FF" opacity="0.8"/>
+
+      <!-- Track 1: Video -->
+      <rect x="14" y="38" width="142" height="26" rx="6" fill="#2A4475" stroke="#83A9FF" stroke-opacity="0.8"/>
+      <rect x="22" y="47" width="52" height="8" rx="3" fill="#83A9FF" opacity="0.45"/>
+      <rect x="162" y="38" width="160" height="26" rx="6" fill="#23375E" stroke="#83A9FF" stroke-opacity="0.65"/>
+      <rect x="170" y="47" width="76" height="8" rx="3" fill="#83A9FF" opacity="0.45"/>
+      <rect x="280" y="44" width="34" height="14" rx="4" fill="#0E1420" opacity="0.7"/>
+      <text x="286" y="54" font-family="Consolas, monospace" font-size="9" fill="#B6CEFF">1.5x</text>
+
+      <!-- Track 2: Cards -->
+      <rect x="34" y="72" width="106" height="22" rx="5" fill="#3B2314" stroke="#FF6B1A" stroke-opacity="0.85"/>
+      <rect x="42" y="80" width="54" height="6" rx="3" fill="#FFB347" opacity="0.7"/>
+      <rect x="184" y="72" width="114" height="22" rx="5" fill="#3B2314" stroke="#FFB347" stroke-opacity="0.8"/>
+      <rect x="192" y="80" width="66" height="6" rx="3" fill="#FF6B1A" opacity="0.7"/>
+
+      <!-- Track 3: Visual Layers -->
+      <rect x="64" y="102" width="152" height="20" rx="5" fill="#102F38" stroke="#00E5FF" stroke-opacity="0.75"/>
+      <rect x="72" y="109" width="84" height="6" rx="3" fill="#00E5FF" opacity="0.55"/>
+
+      <!-- Track 4: Audio Waveform -->
+      <rect x="14" y="130" width="308" height="22" rx="5" fill="#162920" stroke="#4ADE80" stroke-opacity="0.55"/>
+      <g fill="#4ADE80" opacity="0.72">
+        <rect x="24" y="138" width="4" height="6" rx="1"/>
+        <rect x="33" y="135" width="4" height="12" rx="1"/>
+        <rect x="42" y="137" width="4" height="8" rx="1"/>
+        <rect x="51" y="134" width="4" height="14" rx="1"/>
+        <rect x="60" y="136" width="4" height="10" rx="1"/>
+        <rect x="69" y="139" width="4" height="4" rx="1"/>
+        <rect x="78" y="135" width="4" height="12" rx="1"/>
+        <rect x="87" y="137" width="4" height="8" rx="1"/>
+        <rect x="96" y="134" width="4" height="14" rx="1"/>
+        <rect x="105" y="136" width="4" height="10" rx="1"/>
+        <rect x="114" y="135" width="4" height="12" rx="1"/>
+        <rect x="123" y="138" width="4" height="6" rx="1"/>
+        <rect x="132" y="136" width="4" height="10" rx="1"/>
+        <rect x="141" y="134" width="4" height="14" rx="1"/>
+        <rect x="150" y="137" width="4" height="8" rx="1"/>
+        <rect x="159" y="135" width="4" height="12" rx="1"/>
+        <rect x="168" y="138" width="4" height="6" rx="1"/>
+        <rect x="177" y="136" width="4" height="10" rx="1"/>
+        <rect x="186" y="134" width="4" height="14" rx="1"/>
+        <rect x="195" y="137" width="4" height="8" rx="1"/>
+        <rect x="204" y="135" width="4" height="12" rx="1"/>
+        <rect x="213" y="138" width="4" height="6" rx="1"/>
+        <rect x="222" y="135" width="4" height="12" rx="1"/>
+        <rect x="231" y="137" width="4" height="8" rx="1"/>
+        <rect x="240" y="134" width="4" height="14" rx="1"/>
+        <rect x="249" y="136" width="4" height="10" rx="1"/>
+        <rect x="258" y="138" width="4" height="6" rx="1"/>
+        <rect x="267" y="135" width="4" height="12" rx="1"/>
+        <rect x="276" y="137" width="4" height="8" rx="1"/>
+        <rect x="285" y="135" width="4" height="12" rx="1"/>
+        <rect x="294" y="138" width="4" height="6" rx="1"/>
+        <rect x="303" y="136" width="4" height="10" rx="1"/>
+      </g>
+
+      <!-- Track 5: Music -->
+      <rect x="14" y="160" width="248" height="18" rx="5" fill="#231D3A" stroke="#A78BFA" stroke-opacity="0.6"/>
+      <rect x="22" y="167" width="110" height="4" rx="2" fill="#A78BFA" opacity="0.5"/>
+      <rect x="140" y="167" width="90" height="4" rx="2" fill="#A78BFA" opacity="0.35"/>
+
+      <!-- Markers / Keyframes -->
+      <polygon points="94,20 100,26 94,32 88,26" fill="#FFB347"/>
+      <polygon points="212,20 218,26 212,32 206,26" fill="#00E5FF"/>
+
+      <!-- Playhead -->
+      <line x1="156" y1="20" x2="156" y2="188" stroke="#FF5B57" stroke-width="2"/>
+      <polygon points="150,14 162,14 156,24" fill="#FF5B57"/>
+
+      <!-- Subtle AI Sparkle badge -->
+      <g transform="translate(294, -10)">
+        <circle cx="16" cy="16" r="14" fill="#171E2C" stroke="#00E5FF" stroke-opacity="0.7" stroke-width="1.5"/>
+        <path d="M16 7 L18.2 13.8 L25 16 L18.2 18.2 L16 25 L13.8 18.2 L7 16 L13.8 13.8 Z" fill="#00E5FF"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Outer Card Border -->
+  <rect x="8" y="8" width="1184" height="284" rx="22" fill="none" stroke="#2C3444" stroke-width="1.5"/>
+</svg>

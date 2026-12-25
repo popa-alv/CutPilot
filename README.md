@@ -1,13 +1,66 @@
-# CutPilot
+<p align="center">
+  <img src="docs/banner.svg" alt="CutPilot — Lightweight, AI-Assisted 2D and Gameplay NLE for Windows" width="100%">
+</p>
 
-Lightweight, **AI-assisted** 2D and gameplay NLE video editor for Windows. Designed for low CPU/RAM usage on laptops, deterministic JSON timelines, and seamless collaboration with AI coding agents.
+<p align="center">
+  <img alt="Platform" src="https://img.shields.io/badge/Platform-Windows%2010%2F11-83A9FF?style=flat-square&logo=windows&logoColor=white">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white">
+  <img alt="Node.js" src="https://img.shields.io/badge/Node.js-20%2B-339933?style=flat-square&logo=node.js&logoColor=white">
+  <img alt="License" src="https://img.shields.io/badge/License-MIT-00E5FF?style=flat-square">
+</p>
 
-## Why CutPilot?
+**CutPilot** is a lightweight, **AI-assisted** 2D and gameplay NLE video editor for Windows. It combines low CPU/RAM laptop performance with a deterministic JSON timeline (`edit_config.json`) designed for seamless collaboration with AI coding agents.
 
-- **AI-native editing workflow:** every project is stored as a validated, deterministic `edit_config.json` timeline with Python/JavaScript schema parity (`cutpilot-5`).
-- **Draw & Copy AI Prompt (`D`):** sketch directly over any frame in the viewer and copy a structured prompt + annotated screenshot for your AI assistant, then review and apply its `{baseRevision, config}` JSON proposal side-by-side.
-- **Fast on laptops:** 540p proxy playback, atomic snapshots, reversible trash, NTFS hardlink project duplication, and cancelable background exports.
-- **Multiple export targets:** 720p/1080p30 MP4 (optional In–Out range and −14 LUFS normalization), 3×3 QA contact sheet, Kdenlive (`.kdenlive`), and optional CapCut spec/draft.
+---
+
+## Interface Preview
+
+<p align="center">
+  <img src="docs/screenshot-editor.png" alt="CutPilot Editor Interface with synthetic demo project" width="100%">
+  <br>
+  <sub>Live capture of CutPilot using a 100% synthetic demo project (540p proxy playback, Solar Drip HUD overlay, subtitle layer, and multi-track timeline).</sub>
+</p>
+
+---
+
+## AI Co-Editing Workflow
+
+Every project lives in a single validated schema (`cutpilot-5`) with Python/JavaScript parity. Sketch directly on a frame, hand the prompt to your AI assistant, and review proposed edits visually before committing them:
+
+```mermaid
+flowchart LR
+    A["Edit & Sketch<br/>(Draw Mode · D)"] --> B["Copy AI Prompt<br/>+ Annotated Frame"]
+    B --> C["AI Agent Edits<br/>edit_config.json"]
+    C --> D["Visual Proposal Diff<br/>(If-Match Guard)"]
+    D --> E["Apply Atomically<br/>& Snapshot"]
+    E --> F["Export MP4 / 3x3 QA<br/>Kdenlive / CapCut Spec"]
+```
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    UI["Desktop Shell (pywebview) / Local Browser"] <-->|"Loopback HTTP API + ETag"| SRV["engine/studio_server.py"]
+    SRV <--> MODEL["Dual Schema Parity<br/>studio_model.py &harr; studio-core.js"]
+    MODEL --> OV["gen_overlays.mjs<br/>(Sharp PNG Overlays)"]
+    MODEL --> HF["studio_title.py<br/>(HyperFrames Titles)"]
+    MODEL --> RND["render_preview.py<br/>(FFmpeg 540p Proxy &amp; 1080p30 Master)"]
+    RND --> OUT["MP4 &middot; 3x3 QA &middot; Kdenlive &middot; CapCut Spec"]
+```
+
+---
+
+## Key Features
+
+- **AI-native timeline:** validated, deterministic `edit_config.json` with optimistic revision checks (`If-Match`) and side-by-side JSON proposal review.
+- **Draw & Copy AI Prompt (`D`):** annotate any frame with pen, arrow, or rectangle tools and copy a ready-to-paste prompt with the screenshot.
+- **Built for laptops:** 540p proxy playback, NTFS hardlink project duplication (0 extra bytes for large media), atomic snapshots, reversible trash, and cancelable background exports.
+- **Rich templates & overlays:** built-in text/subtitle/lower-third presets, Solar Drip analysis/gameplay cards, Bezier arrows, callouts, and optional HyperFrames animated titles.
+- **Multiple export targets:** 720p/1080p30 MP4 (optional In–Out range and −14 LUFS loudness normalization), 3×3 QA contact sheet, Kdenlive (`.kdenlive`), and optional CapCut timeline spec/draft.
+
+---
 
 ## Requirements
 
@@ -46,6 +99,7 @@ Lightweight, **AI-assisted** 2D and gameplay NLE video editor for Windows. Desig
 - `projects/` — Local video projects (each containing `project.json`, `edit_config.json`, `input/`, `assets/`, `snapshots/`, and `output/`). Ignored by Git except `.gitkeep`.
 - `engine/` — Shared backend and web UI (loopback HTTP server, deterministic timeline model, renderer, HyperFrames title template, and frontend scripts).
 - `app/` — Windows desktop shell (`pywebview` + icon generator and PyInstaller build script).
+- `docs/` — README banner and synthetic UI preview screenshot.
 
 ## Project Management
 
@@ -65,14 +119,16 @@ Lightweight, **AI-assisted** 2D and gameplay NLE video editor for Windows. Desig
 
 ## Keyboard Shortcuts
 
-- `Space` / `J K L`: Play / Pause / Transport
-- `I` / `O` / `Alt+X` / `Shift+L`: In–Out work area and loop
-- `V` / `B` / `C` / `Shift+C`: Select, Razor, Split, and Split all
-- `Q` / `W` / `Shift+Del`: Trim start/end to playhead and Ripple delete
-- `Ctrl+C` / `Ctrl+V` / `Ctrl+Shift+V`: Copy, Paste, and Paste style
-- `D`: Draw mode + **Copy AI prompt with screenshot**
-- `Ctrl+E`: Export dialog (720p/1080p, In–Out range, −14 LUFS, Kdenlive, CapCut spec)
-- `?` or `F1`: In-app shortcuts sheet
+| Shortcut | Action |
+| :--- | :--- |
+| `Space` / `J` `K` `L` | Play / Pause / Reverse / Stop / Forward |
+| `I` / `O` / `Alt+X` / `Shift+L` | Mark In / Out, clear work area, loop In–Out |
+| `V` / `B` / `C` / `Shift+C` | Select, Razor, Split, and Split all tracks |
+| `Q` / `W` / `Shift+Del` | Trim start/end to playhead and Ripple delete |
+| `Ctrl+C` / `Ctrl+V` / `Ctrl+Shift+V` | Copy, Paste, and Paste style |
+| `D` | Draw mode + **Copy AI prompt with screenshot** |
+| `Ctrl+E` | Export dialog (720p/1080p, In–Out, −14 LUFS, Kdenlive, CapCut spec) |
+| `?` or `F1` | In-app shortcuts sheet |
 
 ## Tests
 
